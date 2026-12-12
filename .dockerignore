@@ -8,3 +8,7 @@ assets-original
 *.tar.gz
 .env
 .env.*
+
+.next/
+*.tsbuildinfo
+next-env.d.ts

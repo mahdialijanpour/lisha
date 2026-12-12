@@ -1,12 +1,12 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {Link,NavLink} from 'react-router-dom';
+import Link from 'next/link';
+import {NavLink} from './nav-link';
 import {Menu,Search,ShoppingBag,UserRound} from 'lucide-react';
 import {fa} from './data';
-import {useAuth} from './commerce-context';
-import './header.css';
+import {useAuth,useCatalog} from './commerce-context';
 
 export function SiteHeader({logo,count,onOpen}){
- const {customer}=useAuth();const isAdmin=customer?.role==='admin';
+ const {customer}=useAuth();const {printingEnabled}=useCatalog();const isAdmin=customer?.role==='admin';
  const [merged,setMerged]=useState(false);
  const brandRef=useRef(null);
  const menuRef=useRef(null);
@@ -29,14 +29,14 @@ export function SiteHeader({logo,count,onOpen}){
   <div className="header-liquid-surface" aria-hidden="true"><span/><span/></div>
   <nav className="nav-group header-primary" aria-label="منوی اصلی">
    <button ref={menuRef} aria-label="منو" onClick={()=>onOpen('menu')}><Menu/><span>منو</span></button>
-   <NavLink to="/" end>خانه</NavLink><NavLink to="/shop/">فروشگاه</NavLink>
-   <NavLink className="custom-nav" to="/custom-print/">چاپ دلخواه </NavLink>
+   <NavLink href="/">خانه</NavLink><NavLink href="/shop/">فروشگاه</NavLink>
+   {printingEnabled&&<NavLink className="custom-nav" href="/custom-print/">چاپ دلخواه </NavLink>}
   </nav>
   <div ref={brandRef} className="header-brand" inert={merged?true:undefined} aria-hidden={merged?true:undefined}>{logo}</div>
   <div className="header-mini-brand" inert={!merged?true:undefined} aria-hidden={!merged?true:undefined}>{logo}</div>
   <nav className="nav-group nav-tools" aria-label="ابزارهای فروشگاه">
    <button onClick={()=>onOpen('search')} aria-label="جستجو"><Search/><span>جستجو</span></button>
-   <Link to={isAdmin?'/admin/':'/my-account/'} aria-label={isAdmin?'مدیریت فروشگاه':'پروفایل'}><UserRound/><span>{isAdmin?'مدیریت':'پروفایل'}</span></Link>
+   <Link href={isAdmin?'/admin/':'/my-account/'} aria-label={isAdmin?'مدیریت فروشگاه':'پروفایل'}><UserRound/><span>{isAdmin?'مدیریت':'پروفایل'}</span></Link>
    <button onClick={()=>onOpen('cart')} aria-label="سبد خرید"><ShoppingBag/><span>سبد</span><b className="cart-count">{fa(count)}</b></button>
   </nav>
  </header>;

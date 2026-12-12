@@ -1,8 +1,16 @@
 import {slots,productionPlacement} from './print-spec.js';
 
-export const defaultPricing={version:1,mode:'fixed',sample:true,ratePerCm2:34,mainPrint:350000,smallPrint:150000,hoodPrint:150000};
+export const rateKeys = ['ratePerCm2', 'mainPrint', 'smallPrint', 'hoodPrint'];
+export function validPricing(value) {
+  if (!value || value.sample === true || !['fixed', 'area'].includes(value.mode)) return false;
+  return rateKeys.every((key) => {
+    const rate = value[key];
+    if (rate == null && key !== 'ratePerCm2' && value.mode === 'area') return true;
+    return Number.isInteger(rate) && rate >= 0 && rate <= 100_000_000;
+  });
+}
 export const roundMoney=value=>Math.ceil(value);
-export function printCharge(placement,pricing=defaultPricing){
+export function printCharge(placement,pricing){
  const frame=placement.printFrameCm||{width:placement.widthCm,height:placement.heightCm};
  const areaHundredths=Math.round(frame.width*100)*Math.round(frame.height*100);
  const areaCm2=areaHundredths/10000;
@@ -14,11 +22,12 @@ export function printCharge(placement,pricing=defaultPricing){
  }
  return {slotId:placement.slotId,label:`${placement.partName} · ${placement.positionName}`,widthCm:frame.width,heightCm:frame.height,artworkWidthCm:placement.widthCm,artworkHeightCm:placement.heightCm,areaCm2,method,ratePerCm2:method==='area'?pricing.ratePerCm2:null,amountToman:amount,currency:'IRT'};
 }
-export function designPrice(basePrice,placements,pricing=defaultPricing){
+export function designPrice(basePrice,placements,pricing){
+ if(!validPricing(pricing))return null;
  const charges=placements.map(p=>printCharge(p,pricing));const printing=charges.reduce((n,p)=>n+p.amountToman,0);
  return {basePrice,printing,unitTotal:basePrice+printing,charges,pricing:{...pricing},currency:'IRT'};
 }
-export function cartDesignPrice(basePrice,custom,pricing=defaultPricing){
+export function cartDesignPrice(basePrice,custom,pricing){
  const placements=custom.placements||Object.entries(custom.prints||{}).filter(([id,p])=>slots[id]&&p.assetId).map(([id,p])=>productionPlacement(id,p,{...p,id:p.assetId}));
  return designPrice(basePrice,placements,pricing);
 }

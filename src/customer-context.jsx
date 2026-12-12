@@ -1,6 +1,6 @@
 import React,{createContext,useCallback,useContext,useEffect,useRef,useState} from 'react';
 import {useAuth} from './commerce-context';
-import {api,sendJson} from './print-api';
+import {trpc} from './trpc';
 const CustomerFeatures=createContext();
 export const useCustomerFeatures=()=>useContext(CustomerFeatures);
 export function CustomerFeaturesProvider({children}){
@@ -10,7 +10,7 @@ export function CustomerFeaturesProvider({children}){
  const refreshFavorites=useCallback(async()=>{
   const run=++sequence.current;if(!owner){setState({owner:null,ids:[],loading:false});return}
   setState(s=>({owner,ids:s.owner===owner?s.ids:[],loading:true}));
-  try{const result=await api('/favorites');if(run===sequence.current&&activeOwner.current===owner)setState({owner,ids:result.productIds,loading:false})}catch(e){if(run===sequence.current){setState({owner,ids:[],loading:false});setError(e.message)}}
+  try{const result=await trpc.favorites.list.query();if(run===sequence.current&&activeOwner.current===owner)setState({owner,ids:result.productIds,loading:false})}catch(e){if(run===sequence.current){setState({owner,ids:[],loading:false});setError(e.message)}}
  },[owner]);
  useEffect(()=>{setError('');setPendingIds([]);refreshFavorites();return()=>{sequence.current++}},[refreshFavorites]);
  const cancelLogin=useCallback(()=>{pendingAction.current=null;setPrompt(null)},[]);
@@ -25,7 +25,7 @@ export function CustomerFeaturesProvider({children}){
   requireCustomer(async()=>{
    const currentOwner=activeOwner.current;if(!currentOwner)return;
    setPendingIds(ids=>[...ids,id]);++sequence.current;setError('');
-   try{const work=mutationQueue.current.catch(()=>{}).then(async()=>{if(activeOwner.current!==currentOwner)return;const result=await sendJson('/favorites',{productId:id,saved});if(activeOwner.current===currentOwner)setState({owner:currentOwner,ids:result.productIds,loading:false})});mutationQueue.current=work;await work}
+   try{const work=mutationQueue.current.catch(()=>{}).then(async()=>{if(activeOwner.current!==currentOwner)return;const result=await trpc.favorites.save.mutate({productId:id,saved});if(activeOwner.current===currentOwner)setState({owner:currentOwner,ids:result.productIds,loading:false})});mutationQueue.current=work;await work}
    finally{setPendingIds(ids=>ids.filter(x=>x!==id))}
   },'favorite');
  }

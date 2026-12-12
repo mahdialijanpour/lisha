@@ -35,3 +35,12 @@
 .print-cost-parts li{display:flex;justify-content:space-between;gap:12px;align-items:start;padding:10px 0;border-top:1px dashed #e6d8ee;margin:0}
 .print-cost-parts li:before{display:none}.print-cost-parts li>span{flex:1;min-width:0}.print-cost-parts small{display:block;font-size:9px;color:#ac91b8}.print-cost-parts b{font-size:11px;font-weight:500;max-width:55%;color:#805896}
 @media(max-width:600px){.print-cost-parts{grid-template-columns:1fr}.print-cost-parts li{flex-wrap:wrap}.print-cost-parts b{max-width:100%}}
+
+.print-studio .studio-size-options{grid-template-columns:repeat(auto-fit,minmax(min(70px,100%),1fr))}
+.print-studio .studio-size-options button:disabled{opacity:.55;text-decoration:line-through;cursor:not-allowed}
+.print-studio .studio-size-options button,.print-studio .garment-model-options span,.print-guides .size-guide-card p{overflow-wrap:anywhere;min-width:0}
+.print-studio .garment-model-options{grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}
+.studio-colors{display:flex;flex-wrap:wrap;gap:8px}
+.studio-colors button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 11px;background:#fffcf9;border:1px solid #e0d1e9;color:#644976;border-radius:20px;font-size:12px;overflow-wrap:anywhere}
+.studio-colors i{width:24px;height:24px;flex-shrink:0;border-radius:50%;box-shadow:inset 0 0 0 1px #35164f20}
+.studio-colors button[aria-pressed=true]{background:#eee2f7;border-color:#a077be}

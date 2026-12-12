@@ -14,3 +14,7 @@ data/
 .env.*
 !.env.example
 !.env.demo.example
+
+.next/
+*.tsbuildinfo
+next-env.d.ts

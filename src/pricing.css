@@ -11,3 +11,12 @@
 .cart-item-pricing .live-print-price>p>span{flex:1 1 120px}
 .lovely-cart .cart-item-pricing .live-print-price .print-price-total strong{font-size:15px}
 @media(max-width:360px){.cart-item-pricing .live-print-price{padding:13px}.cart-item-pricing .print-price-heading>b{font-size:21px}.cart-item-pricing .print-price-heading>small{font-size:8px;padding:4px 7px}}
+
+.print-offsets{padding-block:14px;border-block:1px solid #e7d8f0;font-size:13px}
+.print-offsets summary{cursor:pointer;color:#714c92}
+.print-offsets .muted{margin-block:14px}
+.print-offset-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(80px,16%));gap:10px;padding-block:12px;align-items:center;border-bottom:1px dashed #e7d8f0}
+.print-offset-row:last-child{border:0}
+.print-offset-row small{display:block;color:#83678e;margin-top:3px}
+.print-offset-row input{min-width:0;width:100%}
+@media(max-width:500px){.print-offset-row{grid-template-columns:1fr 1fr}.print-offset-row>div{grid-column:1/-1}}
