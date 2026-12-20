@@ -4,7 +4,7 @@ import { problem, integer, cleanText, phoneNumber } from './commerce-store.mjs';
 import { models, slotIds, productionPlacement, specVersion, calibration } from '../shared/print-spec.js';
 import { validPricing, rateKeys, designPrice } from '../shared/pricing.js';
 import { eq, and, inArray } from 'drizzle-orm';
-import { media, payments as paymentRows } from './db/schema.js';
+import { categories, media, payments as paymentRows } from './db/schema.js';
 import { settleExternal } from './finance.mjs';
 const sha = (v) => createHash('sha256').update(v).digest('hex');
 function validOffsets(offsets) {
@@ -264,6 +264,12 @@ export function createCommerceApi({ store, auth, payments }) {
         problem('این محصول رزرو پرداخت دارد؛ پس از پایان پرداخت دوباره اقدام کن.', 409);
       if (b.action === 'visibility' && product.status === 'archived')
         problem('ابتدا محصول حذف‌شده را بازیابی کن.', 409);
+      if (b.action === 'visibility' && product.type === 'ready' && product.status === 'draft') {
+        const [category] = await store.db.select({ published: categories.published })
+          .from(categories).where(eq(categories.id, product.category));
+        if (!category?.published)
+          problem('برای انتشار محصول، اول دسته‌بندی آن را منتشر کن.', 409);
+      }
       const previous = product.status;
       product.status =
         b.action === 'archive'

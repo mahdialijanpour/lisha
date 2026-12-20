@@ -3,7 +3,7 @@ import { appRouter } from '../../../../server/router.mjs';
 import { getApi } from '../../../../server/api.mjs';
 
 export const config = { api: { bodyParser: false, responseLimit: false } };
-export default createNextApiHandler({
+const handler = createNextApiHandler({
   router: appRouter,
   maxBodySize: 16 * 1024 * 1024,
   allowBatching: false,
@@ -13,3 +13,8 @@ export default createNextApiHandler({
       console.error('tRPC', path, error.cause?.name, error.cause?.code);
   },
 });
+
+export default function trpcHandler(req, res) {
+  res.setHeader('Cache-Control', 'private, no-store');
+  return handler(req, res);
+}

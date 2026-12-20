@@ -28,5 +28,36 @@
 
 .order-amounts .shipping-cost b,.order-summary .shipping-cost b{white-space:normal;max-width:75%;text-align:left}.receipt-shipping>span:last-child{white-space:normal;text-align:left;max-width:60%}
 
-.admin-login-page{padding-top:45px;padding-bottom:75px}.admin-login-card{max-width:480px}.admin-login-card h1{font-family:Pofak;font-size:38px;margin:15px 0;color:#74518a}.admin-login-card .button{width:100%;justify-content:center;min-height:50px}.admin-login-back{display:flex;justify-content:center;gap:9px;margin-top:22px;font-size:12px}.admin-login-card input{min-height:50px}
-@media(max-width:500px){.admin-login-page{padding-top:24px}.admin-login-card h1{font-size:32px}.admin-login-card input{font-size:16px}.admin-login-card .button{font-size:12px}}
+.login-card .demo-password > label {
+  margin-bottom: 8px;
+}
+
+.demo-password-field {
+  position: relative;
+}
+
+.login-card .demo-password-field input {
+  width: 100%;
+  padding-right: 54px;
+}
+
+.password-visibility {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #75528b;
+}
+
+.password-visibility:hover,
+.password-visibility:focus-visible {
+  background: #eadcf5;
+}

@@ -21,6 +21,7 @@ import { assetUrl, useCatalog } from './commerce-context';
 import { trpc } from './trpc';
 import { fa } from './data';
 import { readImageFile } from './print-api';
+import {SkeletonMark} from './loading-state';
 import { searchCopy } from './search-copy';
 
 export function SearchFields({ kind, value, change, products }) {
@@ -358,7 +359,7 @@ function Editor({ panel, kind, initial, products, articles, save, back, busy, er
       )}
       <div className="editor-save">
         <button className="button" disabled={busy || uploading || !!uploadError || (!category && !form.image)}>
-          <Save size={17} />
+          {busy ? <SkeletonMark /> : <Save size={17} />}
           {busy
             ? 'در حال ذخیره…'
             : category

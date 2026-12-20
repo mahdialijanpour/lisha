@@ -4,6 +4,7 @@ import { trpc } from './trpc';
 
 export function useCart(owner, catalog, onError) {
   const [saved, setSaved] = useState({ owner: null, items: [] });
+  const [unavailableOwner, setUnavailableOwner] = useState(null);
   const active = useRef({ owner, catalog });
   active.current = { owner, catalog };
   const queue = useRef(Promise.resolve());
@@ -18,9 +19,13 @@ export function useCart(owner, catalog, onError) {
       const result = await work(current, customer);
       if (active.current.owner !== customer) return false;
       setSaved({ owner: customer, items: result.items });
+      setUnavailableOwner(null);
       return true;
     }).catch(error => {
-      if (active.current.owner === customer) onError(error.message);
+      if (active.current.owner === customer) {
+        setUnavailableOwner(customer);
+        onError(error);
+      }
       return false;
     });
     return queue.current;
@@ -43,6 +48,7 @@ export function useCart(owner, catalog, onError) {
   useEffect(() => {
     if (!owner) {
       setSaved({ owner: null, items: [] });
+      setUnavailableOwner(null);
       return;
     }
     const refresh = () => enqueue(current => current);
@@ -54,5 +60,5 @@ export function useCart(owner, catalog, onError) {
   const cart = useMemo(() => saved.owner === owner
     ? refreshCart(saved.items, catalog)
     : [], [saved, owner, catalog.allProducts, catalog.pricing]);
-  return [cart, setCart];
+  return [cart, setCart, Boolean(owner && saved.owner !== owner && unavailableOwner !== owner)];
 }

@@ -2,12 +2,15 @@ import React, { createContext, useContext, useEffect, useState, useCallback, use
 import { printingEnabled } from '../shared/print-spec';
 import { emptyStorefront } from '../shared/storefront';
 import { trpc } from './trpc';
+import { useRouter } from 'next/navigation';
+import { catalogEvent, catalogStorageKey } from './toast-events';
 const Auth = createContext(),
   Catalog = createContext();
 export const useAuth = () => useContext(Auth);
 export const useCatalog = () => useContext(Catalog);
 export const assetUrl = (image) => (image?.startsWith('/') ? image : `/assets/${image}`);
 export function CommerceProvider({ children, initialCatalog }) {
+  const router = useRouter();
   const [customer, setCustomer] = useState(null),
     [authLoading, setAuthLoading] = useState(true),
     [mode, setMode] = useState('unavailable'),
@@ -57,6 +60,21 @@ export function CommerceProvider({ children, initialCatalog }) {
     window.addEventListener('focus', focus);
     return () => window.removeEventListener('focus', focus);
   }, [refresh, refreshAuth]);
+  useEffect(() => {
+    function changed() {
+      refresh();
+      router.refresh();
+    }
+    function changedInAnotherTab(event) {
+      if (event.key === catalogStorageKey) changed();
+    }
+    window.addEventListener(catalogEvent, changed);
+    window.addEventListener('storage', changedInAnotherTab);
+    return () => {
+      window.removeEventListener(catalogEvent, changed);
+      window.removeEventListener('storage', changedInAnotherTab);
+    };
+  }, [refresh, router]);
   const logout = async () => {
     await trpc.auth.logout.mutate();
     setCustomer(null);

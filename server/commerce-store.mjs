@@ -198,10 +198,13 @@ export class CommerceStore {
       )
         problem('نام، دسته‌بندی، قیمت، نوع یا وضعیت محصول معتبر نیست.');
       const [category] = await this.db
-        .select({ id: t.categories.id })
+        .select({ id: t.categories.id, published: t.categories.published })
         .from(t.categories)
         .where(eq(t.categories.id, p.category));
       if (!category) problem('دسته‌بندی پیدا نشد. فهرست دسته‌ها را تازه کن.', 409);
+      const publishing = !current || current.status !== 'active' || current.category !== p.category;
+      if (publishing && type === 'ready' && p.status === 'active' && !category.published)
+        problem('برای انتشار محصول، دسته‌ای منتشرشده انتخاب کن یا این دسته را منتشر کن.', 409);
       if (!Array.isArray(body.variants) || !body.variants.length || body.variants.length > 100)
         problem('حداقل یک تنوع و حداکثر ۱۰۰ تنوع محصول تعریف کن.');
       const keys = new Set(),

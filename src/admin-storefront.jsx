@@ -5,6 +5,7 @@ import {useCatalog} from './commerce-context'
 import {readImageFile} from './print-api'
 import {trpc} from './trpc'
 import {fa} from './data'
+import {SkeletonMark} from './loading-state';
 import './storefront.css'
 
 function Field({label,value,onChange,limit,rows,required=false,url=false}){
@@ -148,7 +149,7 @@ export function StorefrontEditor({initial,refresh}){
    </Section>
   </fieldset>
   <div className="sf-save">
-   <button className="button" type="submit" disabled={busy}><Save size={17}/>{busy?'در حال ذخیره…':'ذخیرهٔ ویترین'}</button>
+   <button className="button" type="submit" disabled={busy}>{busy?<SkeletonMark/>:<Save size={17}/>} {busy?'در حال ذخیره…':'ذخیرهٔ ویترین'}</button>
    {error&&<span className="error" role="alert">{error}</span>}
    {message&&<span role="status">{message}</span>}
   </div>

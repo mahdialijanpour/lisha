@@ -1,0 +1,42 @@
+.toast-stack {
+  position: fixed;
+  inset-inline-start: clamp(12px, 3vw, 30px);
+  inset-block-end: max(env(safe-area-inset-bottom), 18px);
+  z-index: 150;
+  display: grid;
+  gap: 9px;
+  width: min(calc(100% - 24px), 370px);
+  pointer-events: none;
+}
+.has-cart-dock .toast-stack { inset-block-end: calc(100px + env(safe-area-inset-bottom)); }
+.toast-notification {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border: 1px solid #c9decf;
+  border-inline-start: 4px solid #537d64;
+  border-radius: 13px;
+  background: #f4fbf5;
+  color: #2f5540;
+  box-shadow: 0 9px 25px #32213d22;
+  pointer-events: auto;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.toast-notification--error { background: #fff4f5; border-color: #eac6cb; border-inline-start-color: #a54859; color: #822d3f; }
+.toast-notification--warning { background: #fff8eb; border-color: #ecd7ad; border-inline-start-color: #a67827; color: #704b16; }
+.toast-notification button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+}
+.toast-notification button:hover { background: #00000009; }

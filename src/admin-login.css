@@ -1,0 +1,93 @@
+#root:has(> .admin-entry) {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-entry {
+  flex: 1;
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.admin-login-page {
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  padding-block: clamp(14px, 4vh, 42px) 18px;
+}
+
+.admin-login-card.login-card {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  max-width: 454px;
+  margin: 0;
+  padding: clamp(19px, 4vw, 32px);
+}
+
+.admin-login-heading {
+  display: grid;
+  gap: 3px;
+  text-align: center;
+}
+
+.admin-login-heading h1 {
+  margin: 0;
+  color: #74518a;
+  font-family: Pofak, sans-serif;
+  font-size: clamp(29px, 4.6vw, 38px);
+  line-height: 1.4;
+}
+
+.admin-login-heading p,
+.admin-login-card.login-card > p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #70617a;
+}
+
+.admin-login-card.login-card label {
+  margin: 0;
+  gap: 5px;
+}
+
+.admin-login-card.login-card .demo-password > label {
+  margin-bottom: 5px;
+}
+
+.admin-login-card.login-card input {
+  min-height: 46px;
+  font-size: 16px;
+}
+
+.admin-login-card.login-card .button {
+  width: 100%;
+  min-height: 46px;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.admin-login-back {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  min-height: 30px;
+  font-size: 12px;
+}
+
+.admin-login-loading > .skeleton {
+  width: 100%;
+  margin: 0;
+}
+
+.admin-login-loading .skeleton-form {
+  max-width: 454px;
+}
+
+@media (max-height: 680px) {
+  .admin-login-page { padding-block: 12px; }
+  .admin-login-card.login-card { gap: 11px; padding-block: 17px; }
+}

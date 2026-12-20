@@ -16,6 +16,9 @@ import '../admin-finance.css';
 import '../customer.css';
 import '../admin-content.css';
 import '../home.css';
+import '../loading.css';
+import '../toasts.css';
+import '../admin-login.css';
 
 export const metadata = {
   title: { default: 'لیشا', template: '%s | لیشا' },

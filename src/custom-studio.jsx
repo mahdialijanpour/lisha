@@ -18,12 +18,13 @@ import {
 import { trpc } from './trpc';
 import { readImageFile, imagePreview } from './print-api';
 import { PhotoPrintViewer } from './photo-print-viewer';
+import {PageSkeleton} from './loading-state';
 
 const frameLabel = (slot = slots['front.center']) => fa(slot.maxWidthCm) + ' × ' + fa(slot.maxHeightCm);
 export function CustomStudio({ add, initialDesign }) {
   const { allProducts, pricing, loading, error } = useCatalog();
   const garments = printableGarments(allProducts);
-  if (loading) return <p className="wrap notice">در حال دریافت مدل‌ها و تعرفهٔ چاپ…</p>;
+  if (loading) return <section className="wrap skeleton-page"><PageSkeleton variant="studio" label="در حال آماده‌سازی کارگاه چاپ"/></section>;
   if (!garments.length || !pricing)
     return (
       <section className="wrap empty">

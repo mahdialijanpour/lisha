@@ -169,7 +169,12 @@ try {
   await assert.rejects(customer.trpc.admin.saveArticle.mutate(article), (e) => e.data?.code === 'FORBIDDEN');
   const draft = await admin.trpc.admin.saveArticle.mutate(article);
   assert.ok(!(await guest.trpc.catalog.query()).articles.some((a) => a.id === draft.id));
-  assert.equal((await fetch(origin + '/journal/' + draft.id + '/')).status, 404);
+  const draftResponse = await fetch(origin + '/journal/' + draft.id + '/');
+  // A route skeleton can start streaming before Next.js resolves notFound().
+  assert.ok([200, 404].includes(draftResponse.status));
+  const draftHtml = await draftResponse.text();
+  assert.match(draftHtml, /<meta name="robots" content="noindex/);
+  assert.ok(!draftHtml.includes(article.text));
   const crawl = async (path) => {
     const response = await fetch(origin + path, { headers: { 'User-Agent': 'Googlebot' } });
     assert.equal(response.status, 200, path);

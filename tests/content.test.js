@@ -121,6 +121,10 @@ test('categories accept new products, hide linked items without changing invento
   );
   const hidden = await admin.saveCategory({ ...row, published: false });
   assert.ok(!(await catalog()).categories.some((c) => c.id === row.id));
+  await assert.rejects(
+    admin.saveProduct({ data: { ...data, name: 'کالای دوم', variants: [{ ...data.variants[0], sku: 'CAP2' }] } }),
+    (e) => e.code === 'CONFLICT' && e.message.includes('دسته'),
+  );
   assert.equal(await store.product(item.id), null);
   assert.equal((await admin.product(item.id)).available, 4);
   assert.equal(await publishedEntry(store, 'category', row.id), undefined);

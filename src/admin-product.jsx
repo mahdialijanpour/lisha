@@ -6,7 +6,9 @@ import { trpc } from './trpc';
 import { readImageFile } from './print-api';
 import { fa } from './data';
 import { HomeFields, SearchFields } from './admin-content';
+import {SkeletonMark} from './loading-state';
 import { models } from '../shared/print-spec';
+import { showToast } from './toast-events';
 
 const newVariant = () => ({
   sku: '',
@@ -19,7 +21,7 @@ const newVariant = () => ({
   active: true,
 });
 
-export const newProduct = (category) => ({
+export const newProduct = (category, published = true) => ({
   name: '',
   subtitle: '',
   description: '',
@@ -29,7 +31,7 @@ export const newProduct = (category) => ({
   type: 'ready',
   price: '',
   image: '',
-  status: 'draft',
+  status: published ? 'active' : 'draft',
   badge: '',
   variants: [newVariant()],
 });
@@ -125,7 +127,11 @@ export function ProductEditor({ initial, onSave, onCancel, categories, products 
   async function submit(e) {
     e.preventDefault();
     if (busy || uploading) return;
-    if (!p.image) return setError('برای محصول تصویر بارگذاری کن.');
+    if (!p.image) {
+      const message = 'برای محصول تصویر بارگذاری کن.';
+      showToast(message, 'warning');
+      return setError(message);
+    }
     setBusy(true);
     setError('');
     try {
@@ -487,7 +493,7 @@ export function ProductEditor({ initial, onSave, onCancel, categories, products 
       )}
       <div className="editor-save">
         <button className="button" disabled={busy || uploading}>
-          <Save size={17} />
+          {busy ? <SkeletonMark /> : <Save size={17} />}
           {busy ? 'در حال ذخیره…' : 'ذخیرهٔ محصول و موجودی'}
         </button>
         <small>تغییرات هم‌زمان موجودی بررسی می‌شوند؛ در صورت اختلاف، محصول را دوباره باز کن.</small>

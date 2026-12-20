@@ -4,6 +4,7 @@ import { models, slots, slotIds, parts } from '../shared/print-spec';
 import { rateKeys } from '../shared/pricing';
 import { money, fa } from './data';
 import { trpc } from './trpc';
+import {SkeletonMark} from './loading-state';
 
 const frame = slots['front.center'];
 const labels = {
@@ -155,8 +156,8 @@ export function PrintPricingSettings({ pricing, onSaved }) {
         </p>
       )}
       <button className="button" disabled={busy}>
-        <Save size={17} />
-        ذخیرهٔ تعرفهٔ چاپ
+        {busy ? <SkeletonMark /> : <Save size={17} />}
+        {busy ? 'در حال ذخیرهٔ تعرفه…' : 'ذخیرهٔ تعرفهٔ چاپ'}
       </button>
     </form>
   );
